@@ -9,7 +9,8 @@ export default function ChristmasTheme({
   const {
     snow = {},
     santa = {},
-    scope = "screen"
+    scope = "screen",
+    respectReducedMotion = true
   } = config;
 
   return (
@@ -28,6 +29,7 @@ export default function ChristmasTheme({
       {enabled && snow.enabled !== false && (
         <Snowfall
           scope={scope}
+          respectReducedMotion={respectReducedMotion}
           {...snow}
         />
       )}
@@ -35,6 +37,7 @@ export default function ChristmasTheme({
       {enabled && santa.enabled !== false && (
         <SantaSleigh
           scope={scope}
+          respectReducedMotion={respectReducedMotion}
           {...santa}
         />
       )}

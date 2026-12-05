@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem with react-christmas-eve.
+body:
+  - type: markdown
+    attributes:
+      value: Report security issues privately using the link in the issue chooser.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: What did you expect, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a small code sample or a public reproduction if possible. Remove secrets and personal data.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Package, React, and browser versions
+      placeholder: react-christmas-eve 1.0.1, React 19, Chrome on Windows
+    validations:
+      required: true

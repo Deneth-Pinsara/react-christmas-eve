@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement or a new customization.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What are you trying to do with the package?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the change and include an example if you can.
+    validations:
+      required: true

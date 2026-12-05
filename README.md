@@ -113,7 +113,9 @@ If an effect is missing, check the `enabled` settings, container size and positi
 
 ## Security and maintenance
 
-Use a trusted source for custom sleigh images. An external `image` URL causes the browser to request that URL and is subject to the host app’s Content Security Policy. For sensitive vulnerability reports, use the repository’s private reporting form if available. Otherwise, contact the maintainer privately and keep credentials, exploit details and private application data out of public issues.
+Use [GitHub Issues](https://github.com/Deneth-Pinsara/react-christmas-eve/issues/new/choose) for bugs and feature requests. To contribute, branch from `open-dev` and submit a pull request back to it. See the [contributing guide](https://github.com/Deneth-Pinsara/react-christmas-eve/blob/main/CONTRIBUTING.md) for the full workflow.
+
+Use a trusted source for custom sleigh images. An external `image` URL causes the browser to request that URL and is subject to the host app’s Content Security Policy. Follow the [security policy](https://github.com/Deneth-Pinsara/react-christmas-eve/blob/main/SECURITY.md) to report vulnerabilities privately.
 
 <!-- See the [maintenance and release guide on GitHub](https://github.com/Deneth-Pinsara/react-christmas-eve/blob/dev/MAINTAINING.md) for contributor workflow, package verification and secure publishing. -->
 

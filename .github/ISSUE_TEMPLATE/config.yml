@@ -1,0 +1,4 @@
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Deneth-Pinsara/react-christmas-eve/security/advisories/new
+    about: Send a private report to the maintainer.

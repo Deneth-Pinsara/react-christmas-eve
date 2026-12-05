@@ -9,6 +9,7 @@ export default function Snowfall({
   size = [1, 4],
   opacity = [0.3, 1],
   scope = "screen",
+  respectReducedMotion = true,
   zIndex = 9999
 }) {
   const canvasRef = useRef(null);
@@ -19,6 +20,7 @@ export default function Snowfall({
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     let width = 0;
     let height = 0;
@@ -55,13 +57,7 @@ export default function Snowfall({
       })
     );
 
-    const animate = (time) => {
-      const delta = previousTime
-        ? Math.min((time - previousTime) / 16.67, 2)
-        : 1;
-
-      previousTime = time;
-
+    const draw = (delta) => {
       ctx.clearRect(0, 0, width, height);
 
       flakes.forEach((flake) => {
@@ -97,24 +93,43 @@ export default function Snowfall({
       });
 
       ctx.globalAlpha = 1;
-
-      animationId = requestAnimationFrame(animate);
     };
 
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
+    const animate = (time) => {
+      const delta = previousTime
+        ? Math.min((time - previousTime) / 16.67, 2)
+        : 1;
+      previousTime = time;
+      draw(delta);
+      animationId = requestAnimationFrame(animate);
+    };
 
     const motion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
 
-    if (!motion.matches) {
-      animationId = requestAnimationFrame(animate);
-    }
+    const observer = new ResizeObserver(() => {
+      resize();
+      if (respectReducedMotion && motion.matches) draw(0);
+    });
+    observer.observe(canvas);
+
+    const syncMotion = () => {
+      cancelAnimationFrame(animationId);
+      previousTime = 0;
+      draw(0);
+      if (!respectReducedMotion || !motion.matches) {
+        animationId = requestAnimationFrame(animate);
+      }
+    };
+
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
 
     return () => {
       cancelAnimationFrame(animationId);
       observer.disconnect();
+      motion.removeEventListener("change", syncMotion);
     };
   }, [
     count,
@@ -124,7 +139,8 @@ export default function Snowfall({
     minSize,
     maxSize,
     minOpacity,
-    maxOpacity
+    maxOpacity,
+    respectReducedMotion
   ]);
 
   return (
